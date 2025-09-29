@@ -1,13 +1,20 @@
-import os 
+import os
+from pathlib import Path
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+BASE_DIR = Path(__file__).resolve().parent
+
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-key')
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', 
-                                            'sqlite:///' + os.path.join(BASE_DIR, 'app.db'))
+    DEFAULT_DB_PATH = BASE_DIR / "app.db"
+
+    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret")
+    SQLALCHEMY_DATABASE_URI = os.getenv(
+        "DATABASE_URL",
+        f"sqlite:///{DEFAULT_DB_PATH}",
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    JWT_SECRET_KEY = ["headers"]
-    JWT_ACCESS_TOKEN_EXPIRES = 3600
-    API_KEY = os.environ.get('API_KEY', 'dev-key')
-    API_KEY_HEADER = os.environ.get('API_KEY_HEADER', 'X-API-KEY')
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "dev-jwt-secret")
+    JWT_ACCESS_TOKEN_EXPIRES = int(os.getenv("JWT_ACCESS_TOKEN_EXPIRES", "3600"))
+    API_KEY = os.getenv("API_KEY", "dev-key")
+    API_KEY_HEADER = os.getenv("API_KEY_HEADER", "X-API-Key")
